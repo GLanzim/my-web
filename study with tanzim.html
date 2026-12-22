@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12141d">
+<title>Study With Tanzim</title>
+<style>
+/* বাংলা: রঙ, ফন্ট ও সাধারণ ডিজাইন */
+:root{--bg:#12141d;--panel:#1e2130;--panel2:#262b3d;--text:#eef3ff;--muted:#a8b1c7;--accent:#00d2ff;--blue:#3b82f6;--line:#343b50;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444;--shadow:0 12px 32px #0004}
+body.light{--bg:#f3f6fc;--panel:#fff;--panel2:#edf2fa;--text:#172033;--muted:#64748b;--line:#dce3ef;--shadow:0 8px 24px #23304a18}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind Siliguri","Poppins",Inter,system-ui,sans-serif;font-size:16px;line-height:1.5;transition:.2s}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:9px 13px;background:var(--blue);color:white;font-weight:600}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#b91c1c}button.small{padding:6px 9px;font-size:.88rem}input,textarea,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:90px;resize:vertical}label{display:block;color:var(--muted);font-size:.9rem;margin:8px 0 4px}.muted{color:var(--muted)}.accent{color:var(--accent)}.hidden{display:none!important}.top{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 18px;box-shadow:var(--shadow)}.brand{font-weight:800;font-size:1.2rem;flex:1}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--panel2);border:2px solid var(--accent)}.top-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 64px)}aside{padding:16px 12px;border-right:1px solid var(--line);background:var(--panel)}.nav{display:grid;gap:7px}.nav button{text-align:left;background:transparent;color:var(--muted);border:1px solid transparent}.nav button.active,.nav button:hover{background:var(--panel2);color:var(--accent);border-color:var(--line)}main{padding:22px;min-width:0}.view{display:none}.view.active{display:block}.pagehead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}h1{font-size:1.55rem;margin:0}h2{font-size:1.15rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.col-12{grid-column:span 12}.col-8{grid-column:span 8}.col-6{grid-column:span 6}.col-4{grid-column:span 4}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:var(--panel2);border-radius:12px;padding:13px}.stat strong{display:block;font-size:1.5rem;color:var(--accent)}.progress{height:9px;background:var(--panel2);border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--blue));width:0}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fieldgrid .wide{grid-column:1/-1}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#3b82f622;color:var(--accent);font-size:.82rem}.high{color:#fca5a5}.medium{color:#fcd34d}.low{color:#86efac}.list{display:grid;gap:9px}.item{padding:11px;background:var(--panel2);border-radius:10px;border:1px solid var(--line)}.item p{margin:4px 0}.toolbar{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.toolbar button{padding:6px 10px}.editor{min-height:180px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);outline:none}.editor:focus{border-color:var(--accent)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}td,th{border:1px solid var(--line);padding:7px;text-align:left}td input{min-width:90px}.flashcard{min-height:180px;display:grid;place-items:center;text-align:center;padding:25px;background:linear-gradient(135deg,#1e3a5f,#25304c);border-radius:16px;border:1px solid #4d80bc;cursor:pointer;font-size:1.2rem;transition:transform .3s}.flashcard.flipped{transform:rotateY(4deg);background:linear-gradient(135deg,#164e63,#263c60)}.timer{font-size:3rem;font-weight:800;text-align:center;color:var(--accent);font-variant-numeric:tabular-nums}.modal{position:fixed;inset:0;background:#050812cc;z-index:20;display:grid;place-items:center;padding:16px}.modalbox{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.toast{position:fixed;bottom:20px;right:20px;background:var(--panel2);border:1px solid var(--accent);padding:12px 16px;border-radius:10px;z-index:50;box-shadow:var(--shadow)}.badge{padding:3px 8px;border-radius:7px;background:var(--panel2);font-size:.8rem}.foot{margin-top:22px;color:var(--muted);font-size:.85rem}.lockscreen{position:fixed;inset:0;background:var(--bg);z-index:30;display:grid;place-items:center;padding:20px}.lockbox{width:min(380px,100%);text-align:center;background:var(--panel);padding:25px;border-radius:18px;border:1px solid var(--line)}.lockbox input{text-align:center;font-size:1.5rem;letter-spacing:8px;margin:12px 0}.smalltext{font-size:.84rem}.checks{display:flex;gap:8px;align-items:center}.checks input{width:auto}.project{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel2)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:8px;position:sticky;top:63px;z-index:4}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}main{padding:14px}.col-8,.col-6,.col-4{grid-column:span 12}}
+@media(max-width:520px){.top{padding:8px}.brand{font-size:1rem}.top-actions button{padding:7px;font-size:.8rem}.avatar{width:35px;height:35px}.fieldgrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.timer{font-size:2.3rem}}
+@media print{.top,aside,.no-print,button{display:none!important}.layout{display:block}main{padding:0}.card{box-shadow:none;break-inside:avoid}body{background:white;color:black}.view{display:none!important}.view.active{display:block!important}}
+/* ===== Hybrid Premium UI Refresh ===== */
+:root{color-scheme:dark;--bg:#0b1020;--panel:rgba(19,27,48,.88);--panel2:rgba(27,38,66,.78);--text:#f2f6ff;--muted:#9eacc8;--accent:#68d8ff;--blue:#6478ff;--line:rgba(145,169,224,.17);--good:#55d6a3;--warn:#ffc66d;--bad:#ff7b91;--shadow:0 18px 48px rgba(0,0,0,.28)}
+body{min-height:100vh;background:radial-gradient(ellipse at 12% 0%,rgba(69,102,220,.22),transparent 34rem),radial-gradient(ellipse at 92% 18%,rgba(30,196,220,.13),transparent 30rem),linear-gradient(145deg,#090e1b 0%,#10182b 52%,#0b1222 100%);letter-spacing:.05px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px}
+.top{min-height:76px;padding:12px clamp(14px,3vw,34px);background:rgba(9,15,29,.78);backdrop-filter:blur(22px);border-bottom:1px solid rgba(145,169,224,.16);box-shadow:0 10px 35px rgba(0,0,0,.18)}
+.brand{font-size:1.22rem;letter-spacing:-.35px}.brand .pill{margin-left:8px;vertical-align:middle}.avatar{width:46px;height:46px;border:2px solid rgba(104,216,255,.8);box-shadow:0 0 0 4px rgba(104,216,255,.09),0 5px 18px rgba(0,0,0,.3)}
+.layout{max-width:1600px;grid-template-columns:252px minmax(0,1fr);min-height:calc(100vh - 76px)}
+aside{padding:24px 16px;background:rgba(12,19,36,.72);border-right:1px solid rgba(145,169,224,.14);backdrop-filter:blur(16px)}.nav{gap:8px}.nav button{position:relative;padding:12px 14px;border-radius:13px;font-size:.94rem;transition:all .2s ease;text-align:left}.nav button.active,.nav button:hover{color:#eaf8ff;background:linear-gradient(110deg,rgba(91,117,255,.23),rgba(55,198,226,.10));border-color:rgba(104,216,255,.22);box-shadow:inset 3px 0 0 var(--accent),0 8px 22px rgba(0,0,0,.12);transform:translateX(2px)}
+main{padding:clamp(18px,3vw,38px);min-width:0}.pagehead{margin-bottom:22px}h1{font-size:clamp(1.45rem,2.2vw,2rem);font-weight:800;letter-spacing:-.7px}h2{font-size:1.08rem;font-weight:750;letter-spacing:-.2px}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(25,36,62,.92),rgba(16,25,45,.88));border:1px solid rgba(145,169,224,.16);border-radius:20px;padding:clamp(16px,2vw,23px);box-shadow:var(--shadow);backdrop-filter:blur(14px);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;min-width:0}.card:after{content:"";position:absolute;top:0;right:0;width:130px;height:130px;pointer-events:none;background:radial-gradient(circle,rgba(104,216,255,.075),transparent 68%)}.card:hover{border-color:rgba(104,216,255,.28);box-shadow:0 22px 55px rgba(0,0,0,.32)}
+.stats{gap:12px}.stat{position:relative;padding:16px;border-radius:15px;background:linear-gradient(145deg,rgba(45,61,99,.62),rgba(26,39,68,.72));border:1px solid rgba(145,169,224,.12)}.stat strong{font-size:1.7rem;letter-spacing:-.8px;color:#78ddff}.progress{height:10px;background:rgba(6,12,25,.75);border:1px solid rgba(145,169,224,.12)}.progress span{background:linear-gradient(90deg,#5c8dff,#56d9e8);box-shadow:0 0 15px rgba(86,217,232,.35)}
+button{border-radius:12px;padding:10px 15px;background:linear-gradient(120deg,#5878f6,#398fdc);box-shadow:0 7px 18px rgba(65,112,231,.19);transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}button:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 10px 22px rgba(65,112,231,.26)}button:active{transform:translateY(0)}button.secondary{background:rgba(39,53,85,.75);color:#dce9ff;border:1px solid rgba(145,169,224,.2);box-shadow:none}button.danger{background:linear-gradient(120deg,#c44760,#a92f4a)}
+input,textarea,select{background:rgba(8,15,30,.72);border:1px solid rgba(145,169,224,.2);border-radius:12px;padding:11px 13px;transition:border-color .18s,box-shadow .18s}input:focus,textarea:focus,select:focus,.editor:focus{border-color:rgba(104,216,255,.75);box-shadow:0 0 0 3px rgba(104,216,255,.1)}label{font-weight:600;font-size:.86rem;color:#aebbd5}.item,.project{background:rgba(29,43,72,.7);border:1px solid rgba(145,169,224,.14);border-radius:13px;padding:13px}.pill,.badge{background:rgba(91,133,255,.14);color:#8fe4ff;border:1px solid rgba(104,216,255,.13)}.editor{background:rgba(8,15,30,.72);border-color:rgba(145,169,224,.2);border-radius:13px}
+.flashcard{background:linear-gradient(135deg,#253e76,#1b6474);border:1px solid rgba(104,216,255,.35);box-shadow:inset 0 1px rgba(255,255,255,.1),0 16px 35px rgba(0,0,0,.2);border-radius:20px}.timer{font-size:clamp(2.6rem,6vw,4.2rem);letter-spacing:-2px;text-shadow:0 0 24px rgba(104,216,255,.18)}
+.modalbox,.lockbox{background:linear-gradient(145deg,#1b2948,#111b31);border:1px solid rgba(145,169,224,.22);border-radius:22px;box-shadow:0 25px 80px rgba(0,0,0,.45)}.toast{background:#1b2948;border-color:rgba(104,216,255,.55);border-radius:13px}.foot{color:#8798b8}
+body.light{color-scheme:light;--bg:#f3f6ff;--panel:rgba(255,255,255,.94);--panel2:#edf2ff;--text:#17233b;--muted:#65738f;--line:#dce5f5;--shadow:0 16px 40px rgba(40,62,110,.10);--accent:#277eaf;--blue:#536de5;background:radial-gradient(ellipse at 8% 0%,#dce8ff,transparent 34rem),linear-gradient(145deg,#f5f8ff,#edf3ff)}
+body.light:before{opacity:.22;background-image:linear-gradient(rgba(63,91,145,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(63,91,145,.045) 1px,transparent 1px)}body.light .top{background:rgba(255,255,255,.82);border-color:#dce5f5}body.light aside{background:rgba(255,255,255,.74);border-color:#dce5f5}body.light .card{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(245,248,255,.96));border-color:#dce5f5}body.light .stat{background:linear-gradient(145deg,#f0f5ff,#e8efff);border-color:#dce5f5}body.light .stat strong{color:#286f9e}body.light input,body.light textarea,body.light select,body.light .editor{background:#fbfcff;border-color:#d8e1f1}body.light .item,body.light .project{background:#f1f5ff;border-color:#dce5f5}body.light button.secondary{background:#edf2ff;color:#34476c;border-color:#d8e1f1}body.light .modalbox,body.light .lockbox{background:#fff;color:#17233b}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{top:76px;padding:9px 10px}.nav{gap:6px}.nav button{padding:10px 12px}main{padding:18px}}
+@media(max-width:520px){.top{min-height:65px;gap:8px}.brand{font-size:.98rem}.brand .pill{display:none}.avatar{width:38px;height:38px}.top-actions{gap:4px}.top-actions button{padding:7px 9px}aside{top:65px}main{padding:13px}.card{border-radius:16px;padding:15px}.stats{gap:8px}.stat{padding:12px}}
+
+
+/* Enhanced modules */
+.col-5{grid-column:span 5}.col-7{grid-column:span 7}
+@media(max-width:850px){.col-5,.col-7{grid-column:span 12}}
+.profile-card{min-height:310px;display:flex;flex-direction:column;justify-content:flex-start}
+.profile-card #homeBio{font-size:1.03rem;line-height:1.8;min-height:76px}
+.profile-card #homeName{font-size:1.55rem;margin:12px 0 4px}
+.file-panel,.import-panel{margin-top:15px;padding:14px;border:1px dashed var(--line);border-radius:14px;background:var(--panel2)}
+.file-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.file-entry .file-meta{min-width:0;overflow-wrap:anywhere}
+.preview-frame{width:100%;height:440px;border:1px solid var(--line);border-radius:12px;background:white}
+.preview-image{max-width:100%;max-height:420px;object-fit:contain;border-radius:10px}
+.flash-manage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.flash-manage p{margin:3px 0}
+.weekly-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;min-height:150px}
+.week-day-bar{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;min-width:0}
+.week-day-track{height:105px;width:min(100%,48px);background:var(--bg);border:1px solid var(--line);border-radius:10px;display:flex;align-items:end;overflow:hidden}
+.week-day-fill{width:100%;background:linear-gradient(0deg,#3b82f6,#58d6e8);border-radius:8px;min-height:2px;transition:height .2s}
+.week-day-label{font-size:.78rem;color:var(--muted);text-align:center}
+.tablewrap input{min-width:130px}
+#routineTable th:first-child{min-width:95px}
+@media(max-width:620px){.weekly-chart{gap:4px}.week-day-label{font-size:.68rem}.preview-frame{height:320px}.profile-card{min-height:0}}
+
+</style>
+</head>
+<body>
+<!-- বাংলা: উপরের হেডার ও প্রোফাইল ছবি -->
+<header class="top">
+<img id="avatar" class="avatar" alt="Profile" src="">
+<div class="brand">Study With Tanzim <span class="pill">Pora-shona kor shala</span></div>
+<div class="top-actions">
+<label class="hidden" for="photoInput" id="photoLabel">ছবি</label><input class="hidden" id="photoInput" type="file" accept="image/*">
+<button class="secondary small" onclick="document.getElementById('photoInput').click()">📷</button>
+<button class="secondary small" id="fontDown">A-</button><button class="secondary small" id="fontUp">A+</button>
+<button class="secondary small" id="langBtn">EN</button><button class="secondary small" id="themeBtn">☀️</button><button class="small" id="lockBtn">🔒</button>
+</div>
+</header>
+<div class="layout">
+<aside><nav class="nav" id="nav">
+<button data-view="home" class="active">🏠 <span data-i="home">হোম</span></button>
+<button data-view="notes">📝 <span data-i="notes">নোটস</span></button>
+<button data-view="flash">🃏 <span data-i="flash">ফ্ল্যাশকার্ড</span></button>
+<button data-view="timer">⏱ <span data-i="timer">পোমোডোরো</span></button>
+<button data-view="routine">📅 <span data-i="routine">রুটিন ও টাস্ক</span></button>
+<button data-view="tuition">🎓 <span data-i="tuition">টিউশন ম্যানেজার</span></button>
+<button data-view="portfolio">👤 <span data-i="portfolio">পোর্টফোলিও</span></button>
+<button data-view="utilities">🧮 <span data-i="utilities">ইউটিলিটি</span></button>
+<button data-view="settings">⚙️ <span data-i="settings">সেটিংস ও ব্যাকআপ</span></button>
+</nav></aside>
+<main>
+<!-- HOME -->
+<section class="view active" id="home">
+<div class="pagehead"><h1 data-t="welcome">স্বাগতম তোমাকে!</h1><span class="muted" id="todayLabel"></span></div>
+<div class="grid">
+<div class="card col-5 profile-card">
+<div class="between"><h2 data-t="profile">প্রোফাইল ও পরিচিতি</h2><button class="secondary small" onclick="go('portfolio')">✎</button></div>
+<h2 id="homeName">Tanzim</h2><p id="homeBio" class="muted">নিজের পরিচিতি এখানে লেখো, যেমনঃ আমি ঘুম ভালোবাসি।</p><p><b data-t="education">শিক্ষা</b>: <span id="homeEdu">—</span></p><p><b data-t="skills">দক্ষতা</b>: <span id="homeSkills">—</span></p><span class="pill" id="offerBadge">Tuition available</span>
+</div>
+<div class="card col-7">
+<h2 data-t="daily">আজকের পড়াশোনা</h2>
+<div class="stats"><div class="stat"><span data-t="studyHours">পড়ার সময়</span><strong id="hoursStat">0m</strong></div><div class="stat"><span data-t="tasksDone">সম্পন্ন কাজ</span><strong id="tasksStat">0/0</strong></div><div class="stat"><span data-t="notesCount">নোট</span><strong id="notesStat">0</strong></div><div class="stat"><span data-t="students">শিক্ষার্থী</span><strong id="studentsStat">0</strong></div></div>
+<p class="muted" data-t="taskProgress">কাজ সম্পন্নের অগ্রগতি</p><div class="progress"><span id="homeProgress"></span></div><p id="progressText" class="smalltext muted">0%</p>
+</div>
+<div class="card col-12"><h2 data-t="quick">দ্রুত প্রবেশ</h2><div class="row"><button onclick="go('notes')">📝 Notes</button><button onclick="go('timer')">⏱ Start study</button><button onclick="go('routine')">☑ Tasks</button><button onclick="go('utilities')">🧮 Calculator</button><button onclick="go('tuition')">🎓 Tuition</button></div></div>
+</div></section>
+<!-- NOTES -->
+<section class="view" id="notes"><div class="pagehead"><h1 data-t="notes">স্টাডি নোটস</h1><button onclick="newNote()">＋ <span data-t="newNote">নতুন নোট</span></button></div>
+<div class="card">
+<div class="fieldgrid"><div><label data-t="title">শিরোনাম</label><input id="noteTitle" placeholder="নোটের শিরোনাম"></div><div><label data-t="subject">বিষয়</label><select id="noteSubject"><option>Math</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>English</option><option>Bangla</option><option>ICT</option><option>BGS</option><option>Another</option></select></div>
+<div><label>Tags (comma separated)</label><input id="noteTags" placeholder="#Important, #Exam, #Revision"></div><div><label>Reference / YouTube URL</label><input id="noteUrl" placeholder="https://..."></div></div>
+<div class="toolbar no-print"><button class="secondary small" onclick="fmt('bold')"><b>B</b></button><button class="secondary small" onclick="fmt('italic')"><i>I</i></button><button class="secondary small" onclick="fmt('insertUnorderedList')">• List</button><button class="secondary small" onclick="highlight()">🖍 Highlight</button></div>
+<label>Note Description</label><textarea id="noteDescription" placeholder="এই নোটের সংক্ষিপ্ত বিবরণ লিখো..."></textarea>
+<div id="noteBody" class="editor" contenteditable="true" data-placeholder="এখানে নোট লিখ..."></div>
+<div class="file-panel no-print"><label>File Upload (PDF / TXT / DOCX / Image)</label><input id="noteFiles" type="file" multiple accept=".pdf,.txt,.docx,.png,.jpg,.jpeg,.webp"><p class="muted smalltext">ফাইলগুলো আলাদা করে সংরক্ষণ হবে। বড় ফাইলের ক্ষেত্রে ব্রাউজারের স্টোরেজ সীমা প্রযোজ্য। বুঝেছ?</p><div id="noteFileList" class="list"></div></div>
+<div class="row no-print" style="margin-top:10px"><button onclick="saveNote()">💾 Save note</button><button class="secondary" onclick="printNote()">🖨 Print / PDF</button><button class="secondary" onclick="clearNoteForm()">Clear</button></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="fieldgrid"><input id="noteSearch" placeholder="Search notes..." oninput="renderNotes()"><select id="noteFilter" onchange="renderNotes()"><option value="">All subjects</option><option>Math</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>English</option><option>Bangla</option><option>ICT</option><option>BGS</option><option>Another</option></select><input id="tagFilter" placeholder="Filter tag e.g. #Exam" oninput="renderNotes()"></div><div class="list" id="notesList" style="margin-top:12px"></div></div>
+</section>
+<!-- FLASHCARDS -->
+<section class="view" id="flash"><div class="pagehead"><h1 data-t="flash">ইন্টার‍্যাকটিভ ফ্ল্যাশকার্ড</h1></div>
+<div class="card"><div class="fieldgrid"><div><label>Deck / Subject</label><input id="deck" placeholder="Biology"></div><div><label>Question (Front)</label><input id="front" placeholder="প্রশ্ন"></div><div class="wide"><label>Answer (Back)</label><textarea id="back" placeholder="উত্তর"></textarea></div></div><button onclick="addCard()">＋ Add flashcard</button>
+<div class="import-panel"><label>TXT / DOCX থেকে Automatic Flashcard তৈরি হবে, না হলে তানজিমের কোন দোষ নেই</label><input id="flashImportFile" type="file" accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><p class="muted smalltext">প্রশ্ন-উত্তর আলাদা লাইনে লিখো: প্রশ্ন? — উত্তর অথবা Question: ... / Answer: ... । Preview দেখে Deck-এ Save করো।</p><div id="flashImportPreview" class="list"></div></div></div>
+<div class="card" style="margin-top:14px"><div class="between"><h2 id="deckTitle">Flashcards</h2><span id="cardCount" class="muted"></span></div><div id="flashcard" class="flashcard" onclick="flipCard()">প্রশ্ন দেখতে কার্ডে ক্লিক করো</div><div class="row" style="justify-content:center;margin-top:12px"><button class="secondary" onclick="reviewCard(false)">× Review again</button><button onclick="reviewCard(true)">✓ Mastered</button><button class="secondary" onclick="nextCard()">Next →</button></div><p class="muted smalltext" id="flashStatus"></p><div id="deckList" class="row"></div><hr style="border-color:var(--line);margin:16px 0"><h2>এই Deck-এর Card Preview ও Manage</h2><div id="flashManageList" class="list"></div></div>
+</section>
+<!-- TIMER -->
+<section class="view" id="timer"><div class="pagehead"><h1 data-t="timer">পোমোডোরো স্টাডি টাইমার</h1></div><div class="grid">
+<div class="card col-6"><h2>Pomodoro</h2><div class="fieldgrid"><div><label>Study minutes</label><input type="number" id="studyMin" min="1" max="180" value="25"></div><div><label>Break minutes</label><input type="number" id="breakMin" min="1" max="60" value="5"></div></div><div class="timer" id="clock">25:00</div><p id="timerMode" class="muted" style="text-align:center">Study session</p><div class="row" style="justify-content:center"><button onclick="startTimer()">▶ Start</button><button class="secondary" onclick="pauseTimer()">Ⅱ Pause</button><button class="secondary" onclick="resetTimer()">↺ Reset</button></div></div>
+<div class="card col-6"><h2>Today's study time</h2><div class="timer" id="todayTimer">0m</div><p class="muted">Timer চললে সময় একাই যোগ হবে। কেমন জিনিসটা?</p><label>Manual minutes</label><div class="row"><input id="manualMinutes" type="number" min="1" placeholder="Minutes"><button onclick="addManualTime()">Add</button></div></div>
+</div></section>
+<!-- ROUTINE -->
+<section class="view" id="routine"><div class="pagehead"><h1 data-t="routine">রুটিন ও টু-ডু</h1></div>
+<div class="card"><div class="between"><h2>৭ দিনের Weekly Routine</h2><button class="secondary small" onclick="copyPreviousWeek()">⤴ Previous Week Copy</button></div>
+<p class="muted smalltext">পরিবর্তন করলে একাই সেভ হবে।</p>
+<div class="tablewrap"><table id="routineTable"><thead><tr><th>Day</th><th>Slot 1</th><th>Slot 2</th><th>Slot 3</th><th>Slot 4</th></tr></thead><tbody></tbody></table></div>
+<div class="between" style="margin-top:12px"><span class="muted smalltext" id="routineSaved">Auto-save চালু</span><button class="secondary small" onclick="saveRoutine()">Save routine now</button></div></div>
+<div class="card" style="margin-top:14px"><h2>Weekly Progress Chart</h2><p class="muted smalltext">প্রতিদিন কতটি Subject Slot পূরণ হয়েছে</p><div id="weeklyProgressChart" class="weekly-chart"></div></div>
+<div class="card" style="margin-top:14px"><div class="between"><h2>Daily To-do</h2><span id="todoPct" class="pill">0%</span></div><div class="row"><input id="todoText" placeholder="নতুন কাজ লিখো"><select id="todoPriority" style="max-width:130px"><option>High</option><option selected>Medium</option><option>Low</option></select><button onclick="addTodo()">Add</button></div><div class="progress" style="margin:12px 0"><span id="todoProgress"></span></div><div id="todoList" class="list"></div></div>
+</section>
+<!-- TUITION -->
+<section class="view" id="tuition"><div class="pagehead"><h1 data-t="tuition">টিউশন ম্যানেজার</h1></div><div class="card"><h2>Add student</h2><div class="fieldgrid"><div><label>Student name</label><input id="stuName"></div><div><label>Class / Subject</label><input id="stuSubject"></div><div><label>Monthly target classes</label><input id="stuTarget" type="number" min="1" value="12"></div><div><label>Salary status</label><select id="stuPaid"><option>Unpaid</option><option>Paid</option></select></div><div class="wide"><label>Quick notes</label><input id="stuNotes"></div></div><button onclick="addStudent()">＋ Add student</button></div><div id="studentList" class="list" style="margin-top:14px"></div></section>
+<!-- PORTFOLIO -->
+<section class="view" id="portfolio"><div class="pagehead"><h1 data-t="portfolio">পোর্টফোলিও ও টিউশন প্রোফাইল</h1><button onclick="saveProfile()">Save profile</button></div><div class="card"><div class="fieldgrid"><div><label>Name</label><input id="pName"></div><div><label>Education</label><input id="pEducation"></div><div class="wide"><label>Bio</label><textarea id="pBio"></textarea></div><div class="wide"><label>Skills (comma separated)</label><input id="pSkills"></div><div><label>Tuition offer badge</label><select id="pOffer"><option>Tuition available</option><option>Currently unavailable</option><option>Contact for details</option></select></div><div><label>Classes / subjects taught</label><input id="pService" placeholder="Class 6–10 • Math, Science"></div></div></div>
+<div class="card" style="margin-top:14px"><div class="between"><h2>Projects & Achievements</h2><button onclick="addProject()">＋ Add project</button></div><div id="projects" class="list"></div></div></section>
+<!-- UTILITIES -->
+<section class="view" id="utilities"><div class="pagehead"><h1 data-t="utilities">স্টাডি ইউটিলিটি</h1></div><div class="grid">
+<div class="card col-6"><h2>Exam countdown</h2><label>Exam name</label><input id="examName" placeholder="Final Exam"><label>Target date & time</label><input id="examDate" type="datetime-local"><button onclick="saveExam()" style="margin-top:9px">Set countdown</button><div class="timer" id="countdown" style="font-size:1.5rem;margin-top:15px">—</div><p id="examLabel" class="muted"></p></div>
+<div class="card col-6"><h2>Scientific calculator</h2><input id="calcDisplay" readonly placeholder="0" style="font-size:1.4rem;text-align:right"><div class="grid" id="calcKeys" style="grid-template-columns:repeat(4,1fr);margin-top:8px"></div><p class="muted smalltext">ঠিক মতো কাজ না করলেই তানজিমের দোষ</p></div>
+<div class="card col-12"><h2>Quick scratchpad (auto-save)</h2><textarea id="scratch" placeholder="দ্রুত কিছু লিখে রাখো..."></textarea><p class="muted smalltext">তোমার লেখা এই ব্রাউজারেই স্বয়ংক্রিয়ভাবে সেভ হয়।</p></div>
+</div></section>
+<!-- SETTINGS -->
+<section class="view" id="settings"><div class="pagehead"><h1 data-t="settings">সেটিংস ও ডেটা সুরক্ষা</h1></div><div class="grid">
+<div class="card col-6"><h2>PIN & recovery</h2><p class="muted smalltext">ডিফল্ট PIN তানজিম জানে। তাও বলে দেই-</p><label>New 4-digit PIN</label><input id="newPin" inputmode="numeric" maxlength="4" placeholder="••••"><label>Security question</label><input id="secQuestion" placeholder="তোমার নিরাপত্তা প্রশ্ন"><label>Security answer</label><input id="secAnswer" placeholder="উত্তর"><button onclick="changePin()" style="margin-top:10px">Save security settings</button><button class="secondary" onclick="recoverPin()" style="margin-left:5px">Forgot PIN?</button></div>
+<div class="card col-6"><h2>Backup & restore</h2><p class="muted">সব তথ্য JSON ফাইলে ডাউনলোড করো বা আগের ব্যাকআপ ফিরিয়ে আনো।</p><div class="row"><button onclick="backup()">⬇ Backup JSON</button><label class="secondary" style="padding:9px 12px;border-radius:10px;cursor:pointer;color:var(--text)">⬆ Restore JSON<input id="restoreFile" class="hidden" type="file" accept=".json,application/json"></label></div><hr style="border-color:var(--line);margin:16px 0"><button class="secondary" onclick="exportNotes()">Export all notes (.txt)</button><button class="danger" onclick="resetAll()" style="margin-left:6px">Reset all data</button></div>
+</div><p class="foot">তথ্য এই ডিভাইসের ব্রাউজারের localStorage-এ থাকে। নিয়মিত JSON ব্যাকআপ রাখো, নাহলে সব কিছু হারাবা।</p></section>
+<p class="foot">Tanzim's Study • Personal offline study workspace</p>
+</main></div>
+<!-- PIN lock overlay -->
+<div id="lockScreen" class="lockscreen hidden"><div class="lockbox"><div style="font-size:2.4rem">🔐</div><h2>Tanzim's Study</h2><p class="muted">তোমার ৪-ডিজিট PIN দাও</p><input id="pinEntry" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button onclick="unlock()">Unlock</button><p id="pinError" class="high"></p><button class="secondary small" onclick="recoverPin()">PIN ভুলে গেছেন?</button></div></div>
+<div id="modal" class="modal hidden"><div class="modalbox" id="modalContent"></div></div><div id="toast" class="toast hidden"></div>
+<script>
+/* বাংলা: সব অ্যাপ ডেটা একটি state অবজেক্টে রাখা হয় */
+const KEY='tanzimStudy_v1';
+const defaults=()=>({pin:'1234',security:{q:'',a:''},theme:'dark',lang:'bn',font:16,profile:{name:'Tanzim',bio:'নিজের পরিচিতি এখানে লেখো, যেমনঃ আমি ঘুম ভালোবাসি।',education:'',skills:'',offer:'Tuition available',service:''},photo:'',notes:[],cards:[],todos:[],students:[],projects:[],routine:{},study:{},scratch:'',exam:{name:'',date:''}});
+let data=load(),editingNote=null,cardIndex=0,flipped=false,timer=null,remaining=1500,mode='study',timerRunning=false,lastTick=0;
+function load(){try{return {...defaults(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return defaults()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));renderHome()}catch(e){toast('Storage পূর্ণ! বড় ছবি সরিয়ে বা ব্যাকআপ নিয়ে চেষ্টা করে দেখো।')}}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2600)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='home')renderHome();if(id==='notes')renderNotes();if(id==='flash')renderFlash();if(id==='routine')renderTodos();if(id==='tuition')renderStudents();if(id==='portfolio')renderPortfolio();if(id==='timer')renderTimer()}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-view]');if(b)go(b.dataset.view)});
+/* বাংলা: থিম, ভাষা এবং ফন্ট নিয়ন্ত্রণ */
+const translations={en:{home:'Home',notes:'Study Notes',flash:'Flashcards',timer:'Pomodoro',routine:'Routine & Tasks',tuition:'Tuition Manager',portfolio:'Portfolio',utilities:'Utilities',settings:'Settings & Backup',welcome:'Welcome!',profile:'Profile & Bio',education:'Education',skills:'Skills',daily:"Today's study summary",studyHours:'Study time',tasksDone:'Tasks done',notesCount:'Notes',students:'Students',taskProgress:'Task completion progress',quick:'Quick access',newNote:'New note',title:'Title',subject:'Subject'}};
+function setLanguage(){let en=data.lang==='en';document.getElementById('langBtn').textContent=en?'বাংলা':'EN';document.querySelectorAll('[data-i]').forEach(el=>{let k=el.dataset.i;el.textContent=en?(translations.en[k]||el.textContent):({'home':'হোম','notes':'নোটস','flash':'ফ্ল্যাশকার্ড','timer':'পোমোডোরো','routine':'রুটিন ও টাস্ক','tuition':'টিউশন ম্যানেজার','portfolio':'পোর্টফোলিও','utilities':'ইউটিলিটি','settings':'সেটিংস ও ব্যাকআপ'}[k]||el.textContent)});document.querySelectorAll('[data-t]').forEach(el=>{let k=el.dataset.t;if(en&&translations.en[k])el.textContent=translations.en[k]})}
+document.getElementById('langBtn').onclick=()=>{data.lang=data.lang==='bn'?'en':'bn';save();location.reload()};
+document.getElementById('themeBtn').onclick=()=>{data.theme=data.theme==='dark'?'light':'dark';applyTheme();save()};
+function applyTheme(){document.body.classList.toggle('light',data.theme==='light');document.getElementById('themeBtn').textContent=data.theme==='light'?'🌙':'☀️'}
+document.getElementById('fontUp').onclick=()=>{data.font=Math.min(22,(data.font||16)+1);document.body.style.fontSize=data.font+'px';save()};
+document.getElementById('fontDown').onclick=()=>{data.font=Math.max(13,(data.font||16)-1);document.body.style.fontSize=data.font+'px';save()};
+document.getElementById('photoInput').onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>700000){toast('ছবিটি 700KB-এর মধ্যে রাখুন।');return}let r=new FileReader();r.onload=()=>{data.photo=r.result;save();renderAvatar()};r.readAsDataURL(f)};
+function renderAvatar(){document.getElementById('avatar').src=data.photo||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="100%" height="100%" fill="#26354c"/><text x="50%" y="58%" text-anchor="middle" font-size="34" fill="#00d2ff">T</text></svg>')}
+/* বাংলা: PIN লক; নিরাপত্তার জন্য localStorage PIN এনক্রিপ্টেড নয় */
+function lock(){document.getElementById('lockScreen').classList.remove('hidden');document.getElementById('pinEntry').value='';document.getElementById('pinError').textContent=''}
+function unlock(){if(document.getElementById('pinEntry').value===data.pin){document.getElementById('lockScreen').classList.add('hidden')}else document.getElementById('pinError').textContent='ভুল PIN! আবার চেষ্টা করুন।'}
+document.getElementById('lockBtn').onclick=lock;
+function changePin(){let p=document.getElementById('newPin').value,q=document.getElementById('secQuestion').value,a=document.getElementById('secAnswer').value;if(!/^\d{4}$/.test(p)||!q.trim()||!a.trim())return toast('৪ সংখ্যার PIN এবং recovery প্রশ্ন/উত্তর দিন।');data.pin=p;data.security={q,a:a.trim().toLowerCase()};save();toast('Security settings saved')}
+function recoverPin(){if(!data.security.q||!data.security.a){toast('আগে Settings-এ recovery question সেট করুন।');return}let a=prompt(data.security.q);if(a!==null&&a.trim().toLowerCase()===data.security.a){alert('আপনার PIN: '+data.pin)}else if(a!==null)alert('উত্তর মেলেনি।')}
+/* বাংলা: হোম ড্যাশবোর্ড */
+function todayKey(){let d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function minutesToday(){return data.study[todayKey()]||0}
+function renderHome(){let p=data.profile;['homeName','homeBio','homeEdu','homeSkills','offerBadge'].forEach((id,i)=>document.getElementById(id).textContent=[p.name,p.bio,p.education||'—',p.skills||'—',p.offer][i]);let done=data.todos.filter(t=>t.done).length,total=data.todos.length,pct=total?Math.round(done/total*100):0;document.getElementById('hoursStat').textContent=fmtMinutes(minutesToday());document.getElementById('todayTimer').textContent=fmtMinutes(minutesToday());document.getElementById('tasksStat').textContent=done+'/'+total;document.getElementById('notesStat').textContent=data.notes.length;document.getElementById('studentsStat').textContent=data.students.length;document.getElementById('homeProgress').style.width=pct+'%';document.getElementById('progressText').textContent=pct+'% complete';document.getElementById('todayLabel').textContent=new Date().toLocaleDateString()}
+function fmtMinutes(m){return Math.floor(m/60)+'h '+(m%60)+'m'}
+/* বাংলা: নোট তৈরি, সম্পাদনা, সার্চ এবং প্রিন্ট */
+function fmt(cmd){document.getElementById('noteBody').focus();document.execCommand(cmd,false,null)}
+function highlight(){document.getElementById('noteBody').focus();document.execCommand('hiliteColor',false,'#fff176')}
+function clearNoteForm(){editingNote=null;['noteTitle','noteTags','noteUrl'].forEach(id=>document.getElementById(id).value='');document.getElementById('noteBody').innerHTML='';document.getElementById('noteSubject').value='Math'}
+function newNote(){clearNoteForm();go('notes');document.getElementById('noteTitle').focus()}
+function saveNote(){let title=document.getElementById('noteTitle').value.trim(),body=document.getElementById('noteBody').innerHTML;if(!title||!document.getElementById('noteBody').innerText.trim())return toast('শিরোনাম ও নোটের লেখা দিন।');let n={id:editingNote||Date.now(),title,subject:document.getElementById('noteSubject').value,tags:document.getElementById('noteTags').value,url:document.getElementById('noteUrl').value,body,updated:new Date().toISOString()};let i=data.notes.findIndex(x=>x.id===n.id);if(i>=0)data.notes[i]=n;else data.notes.unshift(n);save();clearNoteForm();renderNotes();toast('নোট সেভ হয়েছে')}
+function renderNotes(){let q=(document.getElementById('noteSearch')?.value||'').toLowerCase(),s=document.getElementById('noteFilter')?.value||'',tag=(document.getElementById('tagFilter')?.value||'').toLowerCase();let arr=data.notes.filter(n=>(!q||(n.title+n.body+n.tags).toLowerCase().includes(q))&&(!s||n.subject===s)&&(!tag||n.tags.toLowerCase().includes(tag)));document.getElementById('notesList').innerHTML=arr.map(n=>`<div class="item"><div class="between"><b>${esc(n.title)}</b><span class="pill">${esc(n.subject)}</span></div><p class="muted smalltext">${esc(n.tags||'')}</p><div>${n.body.slice(0,230)}${n.body.length>230?'…':''}</div><div class="row" style="margin-top:8px"><button class="secondary small" onclick="editNote(${n.id})">Edit</button><button class="secondary small" onclick="printOne(${n.id})">Print</button><button class="danger small" onclick="deleteNote(${n.id})">Delete</button>${n.url?`<a target="_blank" rel="noopener" href="${esc(n.url)}">Reference ↗</a>`:''}</div></div>`).join('')||'<p class="muted">কোনো নোট পাওয়া যায়নি।</p>'}
+function editNote(id){let n=data.notes.find(x=>x.id===id);if(!n)return;editingNote=id;document.getElementById('noteTitle').value=n.title;document.getElementById('noteSubject').value=n.subject;document.getElementById('noteTags').value=n.tags;document.getElementById('noteUrl').value=n.url;document.getElementById('noteBody').innerHTML=n.body;window.scrollTo({top:0,behavior:'smooth'})}
+function deleteNote(id){if(confirm('এই নোটটি মুছবেন?')){data.notes=data.notes.filter(n=>n.id!==id);save();renderNotes()}}
+function printOne(id){let n=data.notes.find(x=>x.id===id);printHTML(n.title,n.body)}
+function printNote(){printHTML(document.getElementById('noteTitle').value,document.getElementById('noteBody').innerHTML)}
+function printHTML(title,body){let w=window.open('','_blank');if(!w)return toast('পপ-আপ অনুমতি দিন।');w.document.write(`<html><head><title>${esc(title)}</title><meta charset="utf-8"><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;line-height:1.7}h1{border-bottom:1px solid #ddd}</style></head><body><h1>${esc(title)}</h1>${body}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+/* বাংলা: ফ্ল্যাশকার্ড যোগ, উল্টানো ও রিভিউ স্ট্যাটাস */
+function addCard(){let d=document.getElementById('deck').value.trim()||'General',f=document.getElementById('front').value.trim(),b=document.getElementById('back').value.trim();if(!f||!b)return toast('প্রশ্ন ও উত্তর দুটোই লিখুন।');data.cards.push({id:Date.now(),deck:d,front:f,back:b,mastered:false,seen:0});document.getElementById('front').value='';document.getElementById('back').value='';save();renderFlash()}
+function activeDeck(){return document.getElementById('deck').value.trim()||data.cards[0]?.deck||'General'}
+function deckCards(){return data.cards.filter(c=>c.deck===activeDeck())}
+function renderFlash(){let decks=[...new Set(data.cards.map(c=>c.deck))];document.getElementById('deckList').innerHTML=decks.map(d=>`<button class="secondary small" onclick="selectDeck('${esc(d).replace(/'/g,"\\'")}')">${esc(d)}</button>`).join('');let arr=deckCards();cardIndex=Math.min(cardIndex,Math.max(0,arr.length-1));document.getElementById('deckTitle').textContent=activeDeck();document.getElementById('cardCount').textContent=arr.length+' cards';document.getElementById('flashcard').textContent=arr.length?(flipped?arr[cardIndex].back:arr[cardIndex].front):'এই ডেকে কার্ড নেই।';document.getElementById('flashStatus').textContent=arr.length?(arr[cardIndex].mastered?'✓ Mastered':'Review pending')+' • '+(cardIndex+1)+'/'+arr.length:''}
+function selectDeck(d){document.getElementById('deck').value=d;cardIndex=0;flipped=false;renderFlash()}
+function flipCard(){if(deckCards().length){flipped=!flipped;renderFlash();document.getElementById('flashcard').classList.toggle('flipped',flipped)}}
+function reviewCard(mastered){let c=deckCards()[cardIndex];if(!c)return;c.mastered=mastered;c.seen++;save();nextCard()}
+function nextCard(){let a=deckCards();if(a.length)cardIndex=(cardIndex+1)%a.length;flipped=false;renderFlash()}
+/* বাংলা: Pomodoro timer; interval প্রতি সেকেন্ডে UI আপডেট করে */
+function renderTimer(){document.getElementById('clock').textContent=clockText(remaining);document.getElementById('todayTimer').textContent=fmtMinutes(minutesToday())}
+function clockText(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function startTimer(){if(timerRunning)return;timerRunning=true;lastTick=Date.now();timer=setInterval(()=>{let now=Date.now(),delta=Math.floor((now-lastTick)/1000);if(delta<1)return;lastTick+=delta*1000;remaining-=delta;if(mode==='study'&&delta>0){data._seconds=(data._seconds||0)+delta;if(data._seconds>=60){let m=Math.floor(data._seconds/60);data.study[todayKey()]=minutesToday()+m;data._seconds%=60;save()}}if(remaining<=0){remaining=0;pauseTimer();beep();if(mode==='study'){mode='break';remaining=(+document.getElementById('breakMin').value||5)*60;document.getElementById('timerMode').textContent='Break session'}else{mode='study';remaining=(+document.getElementById('studyMin').value||25)*60;document.getElementById('timerMode').textContent='Study session'}toast('Session finished!');}renderTimer()},250)}
+function pauseTimer(){timerRunning=false;if(timer)clearInterval(timer);timer=null}
+function resetTimer(){pauseTimer();mode='study';remaining=(+document.getElementById('studyMin').value||25)*60;document.getElementById('timerMode').textContent='Study session';renderTimer()}
+function beep(){try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.value=.08;o.start();o.stop(c.currentTime+.45)}catch(e){}}
+function addManualTime(){let m=+document.getElementById('manualMinutes').value;if(m>0){data.study[todayKey()]=minutesToday()+m;save();renderTimer();document.getElementById('manualMinutes').value=''}}
+document.getElementById('studyMin').onchange=()=>{if(mode==='study'&&!timerRunning)resetTimer()};
+/* বাংলা: সাপ্তাহিক রুটিন ও দৈনিক টাস্ক */
+const days=['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'];
+function buildRoutine(){let body=document.querySelector('#routineTable tbody');body.innerHTML=days.map((d,i)=>`<tr><th>${d}</th>${Array.from({length:5},(_,j)=>`<td><input data-r="${i}-${j}" value="${esc(data.routine[i+'-'+j]||'')}" placeholder="Class / Study"></td>`).join('')}</tr>`).join('')}
+function saveRoutine(){document.querySelectorAll('[data-r]').forEach(x=>data.routine[x.dataset.r]=x.value);save();toast('রুটিন সেভ হয়েছে')}
+function addTodo(){let t=document.getElementById('todoText').value.trim();if(!t)return;data.todos.push({id:Date.now(),text:t,priority:document.getElementById('todoPriority').value,done:false});document.getElementById('todoText').value='';save();renderTodos()}
+function renderTodos(){let done=data.todos.filter(t=>t.done).length,p=data.todos.length?Math.round(done/data.todos.length*100):0;document.getElementById('todoPct').textContent=p+'%';document.getElementById('todoProgress').style.width=p+'%';document.getElementById('todoList').innerHTML=data.todos.map(t=>`<div class="item between"><div class="checks"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTodo(${t.id})"><span class="${t.done?'muted':''}">${esc(t.text)}</span><span class="badge ${t.priority.toLowerCase()}">${t.priority}</span></div><button class="danger small" onclick="removeTodo(${t.id})">×</button></div>`).join('')||'<p class="muted">আজকের কাজ যোগ করুন।</p>';renderHome()}
+function toggleTodo(id){let t=data.todos.find(x=>x.id===id);if(t)t.done=!t.done;save();renderTodos()}
+function removeTodo(id){data.todos=data.todos.filter(x=>x.id!==id);save();renderTodos()}
+/* বাংলা: টিউশন শিক্ষার্থী, উপস্থিতি ও বেতন */
+function addStudent(){let n=document.getElementById('stuName').value.trim();if(!n)return toast('শিক্ষার্থীর নাম লিখুন।');data.students.push({id:Date.now(),name:n,subject:document.getElementById('stuSubject').value,target:+document.getElementById('stuTarget').value||12,paid:document.getElementById('stuPaid').value,notes:document.getElementById('stuNotes').value,attendance:[]});['stuName','stuSubject','stuNotes'].forEach(id=>document.getElementById(id).value='');save();renderStudents()}
+function renderStudents(){document.getElementById('studentList').innerHTML=data.students.map(s=>`<div class="card"><div class="between"><div><h2>${esc(s.name)}</h2><p class="muted">${esc(s.subject)} • ${s.attendance.length}/${s.target} classes</p></div><span class="pill">${s.paid}</span></div><p>${esc(s.notes)}</p><p class="smalltext muted">Attendance: ${s.attendance.map(esc).join(', ')||'No attendance yet'}</p><div class="row"><button class="secondary small" onclick="markAttendance(${s.id})">＋ Attendance today</button><button class="secondary small" onclick="togglePaid(${s.id})">Toggle Paid / Unpaid</button><button class="danger small" onclick="deleteStudent(${s.id})">Delete</button></div></div>`).join('')||'<p class="muted">এখনো শিক্ষার্থী যোগ করা হয়নি।</p>'}
+function markAttendance(id){let s=data.students.find(x=>x.id===id),d=new Date().toLocaleDateString();if(s&&!s.attendance.includes(d)){s.attendance.push(d);save();renderStudents()}}
+function togglePaid(id){let s=data.students.find(x=>x.id===id);if(s){s.paid=s.paid==='Paid'?'Unpaid':'Paid';save();renderStudents()}}
+function deleteStudent(id){if(confirm('শিক্ষার্থী মুছবেন?')){data.students=data.students.filter(s=>s.id!==id);save();renderStudents()}}
+/* বাংলা: পোর্টফোলিও তথ্য এবং প্রজেক্ট */
+function renderPortfolio(){let p=data.profile;document.getElementById('pName').value=p.name;document.getElementById('pBio').value=p.bio;document.getElementById('pEducation').value=p.education;document.getElementById('pSkills').value=p.skills;document.getElementById('pOffer').value=p.offer;document.getElementById('pService').value=p.service;document.getElementById('projects').innerHTML=data.projects.map((x,i)=>`<div class="project between"><div><b>${esc(x.name)}</b><p class="muted">${esc(x.detail)}</p></div><button class="danger small" onclick="removeProject(${i})">Delete</button></div>`).join('')||'<p class="muted">প্রজেক্ট বা অর্জন যোগ করুন।</p>'}
+function saveProfile(){data.profile={name:document.getElementById('pName').value||'Tanzim',bio:document.getElementById('pBio').value,education:document.getElementById('pEducation').value,skills:document.getElementById('pSkills').value,offer:document.getElementById('pOffer').value,service:document.getElementById('pService').value};save();renderPortfolio();toast('প্রোফাইল সেভ হয়েছে')}
+function addProject(){let n=prompt('Project / Achievement name?');if(!n)return;let d=prompt('Short description?')||'';data.projects.push({name:n,detail:d});save();renderPortfolio()}
+function removeProject(i){data.projects.splice(i,1);save();renderPortfolio()}
+/* বাংলা: পরীক্ষা কাউন্টডাউন, ক্যালকুলেটর এবং scratchpad */
+function saveExam(){data.exam={name:document.getElementById('examName').value,date:document.getElementById('examDate').value};save();renderExam()}
+function renderExam(){document.getElementById('examName').value=data.exam.name;document.getElementById('examDate').value=data.exam.date}
+function updateCountdown(){let e=data.exam;if(!e.date){document.getElementById('countdown').textContent='—';return}let ms=new Date(e.date)-Date.now();if(ms<=0){document.getElementById('countdown').textContent='Exam time!';return}let d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000),mi=ms%1000;document.getElementById('countdown').textContent=`${d}d ${h}h ${m}m ${s}s ${mi}ms`;document.getElementById('examLabel').textContent=e.name}
+const keys=['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','π','+','sin(','cos(','tan(','√(','log(','ln(','(',')','^','%','AC','=','⌫'];
+function buildCalc(){document.getElementById('calcKeys').innerHTML=keys.map(k=>`<button class="secondary" onclick="calcKey('${k}')">${k}</button>`).join('')}
+function calcKey(k){let d=document.getElementById('calcDisplay');if(k==='AC'){d.value='';return}if(k==='⌫'){d.value=d.value.slice(0,-1);return}if(k==='='){try{let x=d.value.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'Math.PI').replace(/\^/g,'**').replace(/√\(/g,'Math.sqrt(').replace(/sin\(/g,'Math.sin(Math.PI/180*').replace(/cos\(/g,'Math.cos(Math.PI/180*').replace(/tan\(/g,'Math.tan(Math.PI/180*').replace(/log\(/g,'Math.log10(').replace(/ln\(/g,'Math.log(');if(!/^[0-9+\-*/().,%\sMathPIa-z]+$/.test(x))throw Error();let result=Function('"use strict";return ('+x+')')();d.value=Number.isFinite(result)?String(result):'Error'}catch(e){d.value='Error'}return}d.value+=k}
+document.getElementById('scratch').addEventListener('input',e=>{data.scratch=e.target.value;save()});
+/* বাংলা: ব্যাকআপ, রিস্টোর, নোট এক্সপোর্ট ও সম্পূর্ণ রিসেট */
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function backup(){download('tanzim-study-backup-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',JSON.stringify(data,null,2),'application/json')}
+document.getElementById('restoreFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let obj=JSON.parse(r.result);if(!obj||typeof obj!=='object'||!Array.isArray(obj.notes)||!Array.isArray(obj.todos))throw Error();if(confirm('বর্তমান সব ডেটা ব্যাকআপের ডেটা দিয়ে প্রতিস্থাপন করবেন?')){data={...defaults(),...obj};save();location.reload()}}catch(err){alert('ভুল বা অসমর্থিত JSON ব্যাকআপ।')}};r.readAsText(f)};
+function exportNotes(){let txt=data.notes.map(n=>`${n.title}\\nSubject: ${n.subject}\\nTags: ${n.tags}\\n\\n${n.body.replace(/<[^>]*>/g,' ')}\\n\\n----------------\\n`).join('\\n');download('tanzim-all-notes.txt',txt,'text/plain;charset=utf-8')}
+function resetAll(){if(confirm('সতর্কতা: সব সেটিংস মুছে যাবে।'))if(prompt('নিশ্চিত করতে RESET লিখ')==='RESET'){localStorage.removeItem(KEY);location.reload()}}
+/* বাংলা: অ্যাপ চালুর সময় আগের ডেটা UI-তে বসানো */
+function init(){applyTheme();setLanguage();renderAvatar();document.body.style.fontSize=(data.font||16)+'px';buildRoutine();buildCalc();renderPortfolio();renderNotes();renderFlash();renderTodos();renderStudents();renderHome();renderTimer();renderExam();document.getElementById('scratch').value=data.scratch||'';if(!sessionStorage.getItem('tanzimUnlocked')){lock()}document.getElementById('todayLabel').textContent=new Date().toLocaleDateString();setInterval(updateCountdown,37);setInterval(()=>{if(!timerRunning)renderHome()},5000)}
+// এই ট্যাবের জন্য একবার PIN দিয়ে আনলক হলে refresh-এর পরও লক থাকবে; বন্ধ করলে আবার লক হবে।
+function unlock(){if(document.getElementById('pinEntry').value===data.pin){document.getElementById('lockScreen').classList.add('hidden');sessionStorage.setItem('tanzimUnlocked','1')}else document.getElementById('pinError').textContent='ভুল PIN! আবার চেষ্টা করুন।'}
+window.addEventListener('beforeunload',()=>{if(timerRunning)pauseTimer()});
+
+/* ===== Study With Tanzim: Enhanced Notes / Flashcards / Weekly Routine ===== */
+const noteFileDB='StudyWithTanzimFiles_v1';
+let pendingNoteFiles=[], importedFlashCards=[];
+function openFileDB(){
+  return new Promise((resolve,reject)=>{
+    if(!('indexedDB' in window)){reject(new Error('এই ব্রাউজারে IndexedDB নেই'));return}
+    const req=indexedDB.open(noteFileDB,1);
+    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('files'))db.createObjectStore('files',{keyPath:'id'})};
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+}
+async function putNoteFile(record){
+  const db=await openFileDB();
+  return new Promise((resolve,reject)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put(record);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}});
+}
+async function getNoteFile(id){
+  const db=await openFileDB();
+  return new Promise((resolve,reject)=>{const tx=db.transaction('files','readonly'),r=tx.objectStore('files').get(id);r.onsuccess=()=>{db.close();resolve(r.result)};r.onerror=()=>{db.close();reject(r.error)}});
+}
+async function deleteNoteFile(id){
+  const db=await openFileDB();
+  return new Promise((resolve,reject)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').delete(id);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}});
+}
+function currentNote(){return data.notes.find(n=>n.id===editingNote)}
+function renderPendingNoteFiles(){
+  const box=document.getElementById('noteFileList');if(!box)return;
+  const saved=currentNote()?.attachments||[];
+  const all=[...saved.map(x=>({...x,saved:true})),...pendingNoteFiles.map(x=>({...x,saved:false}))];
+  box.innerHTML=all.map(f=>`<div class="item file-entry"><div class="file-meta"><b>${esc(f.name)}</b><div class="muted smalltext">${formatBytes(f.size)}${f.saved?' • Saved':''}</div></div><div class="row"><button class="secondary small" onclick="${f.saved?`previewNoteFile('${f.id}')`:`previewPendingFile('${f.id}')`}">Preview</button><button class="secondary small" onclick="${f.saved?`downloadNoteFile('${f.id}')`:`downloadPendingFile('${f.id}')`}">Download</button><button class="danger small" onclick="${f.saved?`removeNoteFile('${f.id}')`:`removePendingFile('${f.id}')`}">Delete</button></div></div>`).join('')||'<p class="muted smalltext">এখনো কোনো ফাইল যোগ করা হয়নি।</p>';
+}
+function formatBytes(n){if(!n)return '0 B';const u=['B','KB','MB','GB'];let i=Math.min(3,Math.floor(Math.log(n)/Math.log(1024)));return (n/Math.pow(1024,i)).toFixed(i?1:0)+' '+u[i]}
+document.getElementById('noteFiles').addEventListener('change',e=>{
+  const files=[...e.target.files];e.target.value='';
+  for(const f of files){
+    const ext=f.name.split('.').pop().toLowerCase();
+    if(!['pdf','txt','docx','png','jpg','jpeg','webp'].includes(ext)){toast('শুধু PDF, TXT, DOCX বা Image ফাইল দিন।');continue}
+    if(f.size>12*1024*1024){toast(f.name+' 12MB-এর বেশি; যোগ করা হয়নি।');continue}
+    pendingNoteFiles.push({id:'nf_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),file:f,name:f.name,size:f.size,type:f.type||mimeFromExt(ext)});
+  }
+  renderPendingNoteFiles();
+});
+function mimeFromExt(ext){return ({pdf:'application/pdf',txt:'text/plain',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp'})[ext]||'application/octet-stream'}
+function removePendingFile(id){pendingNoteFiles=pendingNoteFiles.filter(x=>x.id!==id);renderPendingNoteFiles()}
+async function removeNoteFile(id){
+  if(!confirm('এই ফাইলটি Note থেকে মুছে ফেলবেন?'))return;
+  const n=currentNote();if(n)n.attachments=(n.attachments||[]).filter(x=>x.id!==id);
+  await deleteNoteFile(id);save();renderPendingNoteFiles();renderNotes();
+}
+async function previewPendingFile(id){const f=pendingNoteFiles.find(x=>x.id===id);if(f)showFilePreview(f.file,f.name,f.type)}
+async function previewNoteFile(id){try{const f=await getNoteFile(id);if(f)showFilePreview(f.blob,f.name,f.type);else toast('ফাইলটি পাওয়া যায়নি।')}catch(e){toast('ফাইল Preview করা যায়নি।')}}
+async function downloadPendingFile(id){const f=pendingNoteFiles.find(x=>x.id===id);if(f)downloadBlob(f.file,f.name)}
+async function downloadNoteFile(id){try{const f=await getNoteFile(id);if(f)downloadBlob(f.blob,f.name);else toast('ফাইলটি পাওয়া যায়নি।')}catch(e){toast('ফাইল Download করা যায়নি।')}}
+function downloadBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+function showFilePreview(blob,name,type){
+  const u=URL.createObjectURL(blob),ext=name.split('.').pop().toLowerCase();
+  let content='';
+  if(type.startsWith('image/'))content=`<img class="preview-image" src="${u}" alt="${esc(name)}">`;
+  else if(type==='application/pdf'||ext==='pdf')content=`<iframe class="preview-frame" src="${u}"></iframe>`;
+  else if(ext==='txt')content=`<pre style="white-space:pre-wrap;max-height:60vh;overflow:auto">${esc('')}</pre>`;
+  else if(ext==='docx')content=`<div id="docxPreviewText" style="white-space:pre-wrap;max-height:60vh;overflow:auto">DOCX Preview লোড হচ্ছে...</div>`;
+  else content=`<p class="muted">এই ফাইলের জন্য ব্রাউজারে সরাসরি Preview নেই। Download করে খুলুন।</p>`;
+  const modal=document.getElementById('modal'),box=document.getElementById('modalContent');
+  box.innerHTML=`<div class="between"><h2>${esc(name)}</h2><button class="secondary small" onclick="closeFilePreview()">✕</button></div>${content}<div class="row" style="margin-top:12px"><button onclick="downloadBlob(window.__previewBlob,window.__previewName)">Download</button></div>`;
+  window.__previewBlob=blob;window.__previewName=name;
+  if(ext==='txt'){const reader=new FileReader();reader.onload=()=>{const pre=box.querySelector('pre');if(pre)pre.textContent=reader.result};reader.readAsText(blob)}
+  if(ext==='docx'){readDocx(new File([blob],name)).then(t=>{const el=box.querySelector('#docxPreviewText');if(el)el.textContent=t}).catch(()=>{const el=box.querySelector('#docxPreviewText');if(el)el.textContent='DOCX Preview পাওয়া যায়নি; Download করে খুলুন।'})}
+  modal.classList.remove('hidden');modal.dataset.previewUrl=u;
+}
+function closeFilePreview(){const m=document.getElementById('modal');if(m.dataset.previewUrl)URL.revokeObjectURL(m.dataset.previewUrl);m.dataset.previewUrl='';m.classList.add('hidden')}
+function clearNoteForm(){
+  editingNote=null;['noteTitle','noteTags','noteUrl','noteDescription'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+  document.getElementById('noteBody').innerHTML='';document.getElementById('noteSubject').value='Math';
+  pendingNoteFiles=[];renderPendingNoteFiles();
+}
+const baseSaveNote=saveNote;
+saveNote=async function(){
+  const title=document.getElementById('noteTitle').value.trim(),body=document.getElementById('noteBody').innerHTML;
+  if(!title||!document.getElementById('noteBody').innerText.trim())return toast('শিরোনাম ও নোটের লেখা দিন।');
+  const old=currentNote(),attachments=[...(old?.attachments||[])];
+  try{
+    for(const f of pendingNoteFiles){await putNoteFile({id:f.id,noteId:editingNote||null,name:f.name,size:f.size,type:f.type,blob:f.file});attachments.push({id:f.id,name:f.name,size:f.size,type:f.type})}
+  }catch(err){return toast('ফাইল সংরক্ষণে সমস্যা হয়েছে; Browser storage পরীক্ষা করুন।')}
+  const n={id:editingNote||Date.now(),title,subject:document.getElementById('noteSubject').value,tags:document.getElementById('noteTags').value,url:document.getElementById('noteUrl').value,description:document.getElementById('noteDescription').value,body,attachments,updated:new Date().toISOString()};
+  for(const f of attachments){if(pendingNoteFiles.some(p=>p.id===f.id)){try{const db=await openFileDB();const tx=db.transaction('files','readwrite');const r=tx.objectStore('files').get(f.id);r.onsuccess=()=>{if(r.result){r.result.noteId=n.id;tx.objectStore('files').put(r.result)}};tx.oncomplete=()=>db.close()}catch(e){}}}
+  const i=data.notes.findIndex(x=>x.id===n.id);if(i>=0)data.notes[i]=n;else data.notes.unshift(n);
+  save();clearNoteForm();renderNotes();toast('নোট ও ফাইল সেভ হয়েছে');
+};
+const baseEditNote=editNote;
+editNote=function(id){
+  const n=data.notes.find(x=>x.id===id);if(!n)return;
+  editingNote=id;document.getElementById('noteTitle').value=n.title;document.getElementById('noteSubject').value=n.subject;
+  document.getElementById('noteTags').value=n.tags||'';document.getElementById('noteUrl').value=n.url||'';
+  document.getElementById('noteDescription').value=n.description||'';document.getElementById('noteBody').innerHTML=n.body;
+  pendingNoteFiles=[];renderPendingNoteFiles();window.scrollTo({top:0,behavior:'smooth'});
+};
+const baseRenderNotes=renderNotes;
+renderNotes=function(){
+  baseRenderNotes();
+  document.querySelectorAll('#notesList .item').forEach(item=>{
+    const title=item.querySelector('b')?.textContent;
+    const n=data.notes.find(x=>x.title===title);if(!n)return;
+    const desc=n.description?`<p class="muted smalltext">${esc(n.description)}</p>`:'';
+    const files=(n.attachments||[]).map(f=>`<span class="pill">${esc(f.name)}</span>`).join(' ');
+    const body=item.querySelector('p.muted');if(desc)body?.insertAdjacentHTML('afterend',desc);
+    if(files){const actions=(n.attachments||[]).map(f=>`<div class="file-entry item"><span class="file-meta smalltext">📎 ${esc(f.name)}</span><div class="row"><button class="secondary small" onclick="previewNoteFile('${f.id}')">Preview</button><button class="secondary small" onclick="downloadNoteFile('${f.id}')">Download</button><button class="danger small" onclick="editNote(${n.id});removeNoteFile('${f.id}')">Delete</button></div></div>`).join('');item.insertAdjacentHTML('beforeend',`<div class="list" style="margin-top:8px">${actions}</div>`)}
+  });
+};
+const baseDeleteNote=deleteNote;
+deleteNote=async function(id){
+  if(!confirm('নোটটি মুছে ফেলবেন?'))return;
+  const n=data.notes.find(x=>x.id===id);
+  for(const f of n?.attachments||[]){try{await deleteNoteFile(f.id)}catch(e){}}
+  data.notes=data.notes.filter(x=>x.id!==id);save();renderNotes();
+};
+const basePrintNote=printNote;
+printNote=function(){
+  const n=currentNote();const title=document.getElementById('noteTitle').value,body=document.getElementById('noteBody').innerHTML;
+  printHTML(title,`<p>${esc(document.getElementById('noteDescription').value)}</p>${body}`);
+};
+function loadScriptOnce(src){return new Promise((resolve,reject)=>{if([...document.scripts].some(s=>s.src===src)){resolve();return}const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.appendChild(s)})}
+async function readDocx(file){
+  await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js');
+  const ab=await file.arrayBuffer();const result=await mammoth.extractRawText({arrayBuffer:ab});return result.value;
+}
+async function extractDocumentText(file){
+  const ext=file.name.split('.').pop().toLowerCase();
+  if(ext==='txt')return await file.text();
+  if(ext==='docx')return await readDocx(file);
+  throw new Error('শুধু TXT বা DOCX থেকে Flashcard তৈরি করা যাবে।');
+}
+function parseFlashPairs(text){
+  const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),pairs=[];
+  for(let i=0;i<lines.length;i++){
+    let m=lines[i].match(/^(?:q(?:uestion)?|প্রশ্ন)\s*[:：-]\s*(.+)$/i);
+    if(m){let next=lines[i+1]?.match(/^(?:a(?:nswer)?|উত্তর)\s*[:：-]\s*(.+)$/i);if(next){pairs.push({front:m[1],back:next[1]});i++;continue}}
+    let sep=lines[i].match(/^(.{3,180}?)\s*(?:\s+—\s+|\s+\|\s+|\s+::\s+)\s*(.{2,300})$/);
+    if(sep)pairs.push({front:sep[1],back:sep[2]});
+  }
+  return pairs.slice(0,100);
+}
+document.getElementById('flashImportFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const txt=await extractDocumentText(f);importedFlashCards=parseFlashPairs(txt);renderFlashImportPreview();if(!importedFlashCards.length)toast('প্রশ্ন-উত্তর পাওয়া যায়নি। ফাইলের Format দেখুন।')}
+  catch(err){toast(err.message||'ফাইল পড়া যায়নি।')}
+});
+function renderFlashImportPreview(){
+  const box=document.getElementById('flashImportPreview');
+  box.innerHTML=importedFlashCards.map((c,i)=>`<div class="item"><b>${i+1}. ${esc(c.front)}</b><p class="muted">${esc(c.back)}</p></div>`).join('');
+  if(importedFlashCards.length)box.insertAdjacentHTML('beforeend',`<div class="row"><span class="muted">${importedFlashCards.length}টি Card Preview</span><button onclick="saveImportedFlashcards()">Save to Flashcard Deck</button><button class="secondary" onclick="importedFlashCards=[];renderFlashImportPreview()">Clear</button></div>`);
+}
+function saveImportedFlashcards(){
+  const deck=document.getElementById('deck').value.trim()||'Imported Deck';
+  importedFlashCards.forEach(c=>data.cards.push({id:Date.now()+Math.random(),deck,front:c.front,back:c.back,mastered:false,seen:0}));
+  const count=importedFlashCards.length;importedFlashCards=[];save();renderFlashImportPreview();renderFlash();toast(count+'টি Flashcard Deck-এ সেভ হয়েছে');
+}
+const baseRenderFlash=renderFlash;
+renderFlash=function(){baseRenderFlash();renderFlashManager()};
+function renderFlashManager(){
+  const box=document.getElementById('flashManageList');if(!box)return;
+  const arr=deckCards();
+  box.innerHTML=arr.map(c=>`<div class="item flash-manage"><div><b>${esc(c.front)}</b><p class="muted smalltext">${esc(c.back)}</p></div><div class="row"><button class="secondary small" onclick="editFlashCard(${JSON.stringify(c.id)})">Edit</button><button class="danger small" onclick="deleteFlashCard(${JSON.stringify(c.id)})">Delete</button></div></div>`).join('')||'<p class="muted">এই Deck-এ কোনো Card নেই।</p>';
+}
+function editFlashCard(id){
+  const c=data.cards.find(x=>x.id===id);if(!c)return;
+  const f=prompt('Question / Front',c.front);if(f===null)return;
+  const b=prompt('Answer / Back',c.back);if(b===null)return;
+  if(!f.trim()||!b.trim())return toast('প্রশ্ন ও উত্তর খালি রাখা যাবে না।');
+  c.front=f.trim();c.back=b.trim();save();renderFlash();
+}
+function deleteFlashCard(id){if(!confirm('এই Flashcard মুছে ফেলবেন?'))return;data.cards=data.cards.filter(x=>x.id!==id);save();renderFlash()}
+function addCard(){
+  const d=document.getElementById('deck').value.trim()||'General',f=document.getElementById('front').value.trim(),b=document.getElementById('back').value.trim();
+  if(!f||!b)return toast('প্রশ্ন ও উত্তর দুটোই লিখুন।');
+  data.cards.push({id:Date.now()+Math.random(),deck:d,front:f,back:b,mastered:false,seen:0});
+  document.getElementById('front').value='';document.getElementById('back').value='';save();renderFlash();
+}
+/* Weekly routine: 7 days × 4 subject/topic cells; auto-save per edit */
+const weekDaysBn=['শনিবার','রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার'];
+function weekStamp(d=new Date()){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const day=(x.getDay()+1)%7;x.setDate(x.getDate()-day);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function routineWeekKey(){return weekStamp()}
+function buildRoutine(){
+  const body=document.querySelector('#routineTable tbody');if(!body)return;
+  body.innerHTML=weekDaysBn.map((d,i)=>`<tr><th>${d}</th>${Array.from({length:4},(_,j)=>`<td><input data-r="${i}-${j}" value="${esc(data.routine[routineWeekKey()+'-'+i+'-'+j]??data.routine[i+'-'+j]??'')}" placeholder="Subject — Topic" aria-label="${d}, Slot ${j+1}"></td>`).join('')}</tr>`).join('');
+  body.querySelectorAll('[data-r]').forEach(el=>el.addEventListener('input',()=>{
+    data.routine[routineWeekKey()+'-'+el.dataset.r]=el.value;save();renderWeeklyProgress();document.getElementById('routineSaved').textContent='সর্বশেষ Auto-save: '+new Date().toLocaleTimeString();
+  }));
+  renderWeeklyProgress();
+}
+function saveRoutine(){
+  document.querySelectorAll('#routineTable [data-r]').forEach(x=>data.routine[routineWeekKey()+'-'+x.dataset.r]=x.value);
+  save();renderWeeklyProgress();toast('সাপ্তাহিক রুটিন সেভ হয়েছে');
+}
+function renderWeeklyProgress(){
+  const box=document.getElementById('weeklyProgressChart');if(!box)return;
+  const values=weekDaysBn.map((d,i)=>Array.from({length:4},(_,j)=>data.routine[routineWeekKey()+'-'+i+'-'+j]||data.routine[i+'-'+j]||'').filter(v=>v.trim()).length);
+  box.innerHTML=values.map((v,i)=>`<div class="week-day-bar"><b>${v}/4</b><div class="week-day-track"><div class="week-day-fill" style="height:${v/4*100}%"></div></div><span class="week-day-label">${weekDaysBn[i]}</span></div>`).join('');
+}
+function copyPreviousWeek(){
+  const prev=new Date();prev.setDate(prev.getDate()-7);const old=weekStamp(prev),now=routineWeekKey();
+  if(!confirm('আগের সপ্তাহের রুটিন বর্তমান সপ্তাহে কপি করবেন?'))return;
+  for(let i=0;i<7;i++)for(let j=0;j<4;j++)data.routine[now+'-'+i+'-'+j]=data.routine[old+'-'+i+'-'+j]??data.routine[i+'-'+j]??'';
+  save();buildRoutine();toast('আগের সপ্তাহের রুটিন কপি হয়েছে');
+}
+/* Handwritten PDF OCR: PDF.js page rendering + Tesseract.js OCR. Internet is needed for libraries. */
+async function ocrHandwrittenPDF(file){
+  try{
+    await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+    await loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+    const pdfjs=window.pdfjsLib;if(!pdfjs)throw new Error('PDF reader load হয়নি');
+    pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;
+    let text='';
+    for(let i=1;i<=Math.min(pdf.numPages,12);i++){
+      const page=await pdf.getPage(i),viewport=page.getViewport({scale:1.7});
+      const canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;
+      await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+      const result=await Tesseract.recognize(canvas,'eng+ben');text+=`\n\n[Page ${i}]\n`+result.data.text;
+    }
+    const area=document.getElementById('noteBody');area.innerText=(area.innerText?area.innerText+'\n\n':'')+text;
+    toast('OCR সম্পন্ন। ফলাফল যাচাই করে Save করুন।');
+  }catch(err){toast('OCR চালানো যায়নি। Internet connection ও PDF format পরীক্ষা করুন。')}
+}
+function addOCRButton(){
+  const panel=document.querySelector('#notes .file-panel');
+  if(panel&&!document.getElementById('ocrPdfBtn'))panel.insertAdjacentHTML('beforeend','<div class="row" style="margin-top:8px"><button id="ocrPdfBtn" class="secondary" type="button">✦ Handwritten PDF OCR</button><input id="ocrPdfInput" type="file" accept="application/pdf" class="hidden"></div>');
+  const b=document.getElementById('ocrPdfBtn');if(b)b.onclick=()=>document.getElementById('ocrPdfInput').click();
+  const i=document.getElementById('ocrPdfInput');if(i)i.onchange=e=>{const f=e.target.files[0];if(f)ocrHandwrittenPDF(f);e.target.value=''};
+}
+const oldInit=init;
+init=function(){oldInit();addOCRButton();renderPendingNoteFiles();renderFlashManager();};
+
+init();
+</script>
+</body>
+</html>
